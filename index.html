@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>드라이아이스의 승화 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="얼음과 드라이아이스가 사라지는 모습을 견주고, 촛불 상자로 이산화탄소를 알아보는 터치 활동">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1433; --panel:#14204a; --panel2:#1c2b5e; --line:#33467f;
+  --lamp:#8fdcff; --lamp-dark:#4a9fc8; --lamp-soft:#1d3a55;
+  --ink:#f3f6ff; --sub:#aeb9d8; --good:#7fe0a3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}
+[hidden]{display:none!important}
+svg text{font-family:"Noto Sans KR",sans-serif;font-weight:700}
+
+header{background:var(--panel);border-bottom:3px solid var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--bg);display:grid;place-items:center;flex:none}
+.titles{flex:1;min-width:0}
+.titles .brand{font-weight:700;font-size:16px;color:var(--sub);word-break:keep-all}
+.titles h1{margin:2px 0 0;font-weight:700;font-size:clamp(22px,3.8vw,36px);color:var(--lamp);line-height:1.2;word-break:keep-all}
+.share{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--lamp);color:#06283a;font-weight:700;font-size:21px;min-height:80px;min-width:80px;padding:0 24px;border-radius:999px;box-shadow:0 5px 0 var(--lamp-dark)}
+.share:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lamp-dark)}
+
+nav{max-width:1100px;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.tab{position:relative;min-height:80px;border-radius:20px;background:var(--panel);color:var(--sub);font-weight:700;font-size:clamp(16px,2.2vw,22px);line-height:1.25;padding:8px;border:3px solid transparent;word-break:keep-all;transition:.15s}
+.tab.on{background:var(--lamp-soft);border-color:var(--lamp);color:var(--lamp)}
+.tab .star{position:absolute;top:-8px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--lamp);color:#06283a;font-size:15px;line-height:26px;text-align:center;display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{max-width:1100px;margin:0 auto;padding:16px;width:100%}
+.panel{display:none;animation:fadein .3s}
+.panel.on{display:block}
+.guide{font-weight:700;font-size:clamp(18px,2.4vw,24px);margin:4px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;word-break:keep-all}
+.guide .q{background:var(--lamp);color:#06283a;border-radius:12px;padding:2px 10px;font-size:.8em}
+.msg{margin:14px auto 0;max-width:860px;min-height:72px;border-radius:20px;background:var(--panel);border:3px dashed var(--line);padding:14px 18px;font-weight:700;font-size:clamp(18px,2.4vw,23px);text-align:center;display:block;line-height:1.45;word-break:keep-all}
+.msg b{font-weight:700;color:var(--lamp)}
+.msg small{display:block;font-size:.75em;color:var(--sub)}
+.msg.good{background:#143a2d;border-color:var(--good);animation:pop .45s}
+.msg.warn{background:#3d2c14;border-color:#e0a14a;animation:shake .4s}
+.note{margin:12px auto 0;max-width:860px;text-align:center;font-weight:700;font-size:clamp(16px,2vw,19px);color:var(--sub);word-break:keep-all}
+.big-btn{font-weight:700;font-size:22px;min-height:80px;padding:10px 28px;border-radius:999px;background:var(--lamp);color:#06283a;box-shadow:0 5px 0 var(--lamp-dark);word-break:keep-all}
+.big-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--lamp-dark)}
+.big-btn.alt{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #0e1738}
+.row{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.stage{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:8px;text-align:center;overflow:hidden;min-width:0}
+.stage h2{margin:4px 0 6px;font-size:clamp(16px,2vw,19px);font-weight:700;color:var(--sub);word-break:keep-all}
+.stage svg{display:block;margin:0 auto;width:100%;height:auto;border-radius:16px}
+
+/* 시간 막대 */
+.slider{margin:14px auto 0;max-width:860px;background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:14px 20px 10px}
+.slider .now{font-weight:700;font-size:clamp(19px,2.4vw,23px);text-align:center;color:var(--lamp);margin-bottom:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent;touch-action:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--lamp) var(--p,0%),#2a3a70 var(--p,0%))}
+input[type=range]::-moz-range-track{height:16px;border-radius:8px;background:#2a3a70}
+input[type=range]::-moz-range-progress{height:16px;border-radius:8px;background:var(--lamp)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-18px;border-radius:50%;background:#fff;border:6px solid var(--lamp);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:40px;height:40px;border-radius:50%;background:#fff;border:6px solid var(--lamp)}
+.ticks{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--sub);word-break:keep-all}
+.ask{max-width:860px;margin:14px auto 0;text-align:center}
+.ask .qline{font-weight:700;font-size:clamp(19px,2.6vw,24px);word-break:keep-all;margin-bottom:4px}
+
+.learn{max-width:860px;margin:0 auto;text-align:center}
+.sentence{background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:26px 18px;font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:1.6;word-break:keep-all}
+.sentence .blank{display:inline-block;min-width:3.2em;padding:0 10px;border-bottom:4px solid var(--lamp);color:var(--lamp)}
+.sentence .hl{color:var(--lamp)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.opts button{min-height:80px;border-radius:20px;background:var(--panel2);font-weight:700;font-size:clamp(18px,2.4vw,23px);border:3px solid transparent;word-break:keep-all;padding:6px}
+.opts button:disabled{opacity:1}
+.opts button.right{background:#143a2d;border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:#3d2c14;border-color:#e0a14a;opacity:.6}
+
+.quiz{max-width:760px;margin:0 auto;text-align:center}
+.qtop{display:flex;justify-content:space-between;font-weight:700;font-size:21px;color:var(--sub);gap:10px;flex-wrap:wrap}
+.qtop b{color:var(--lamp);font-weight:700}
+.qcard{margin-top:10px;background:var(--panel);border:3px solid var(--line);border-radius:28px;padding:30px 20px;font-weight:700;font-size:clamp(23px,3.4vw,32px);line-height:1.45;word-break:keep-all;min-height:150px;display:flex;align-items:center;justify-content:center}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ox button{min-height:120px;border-radius:28px;font-weight:700;font-size:72px;line-height:1;color:#fff}
+.ox .o{background:#3aa0e0;box-shadow:0 6px 0 #2479b0}
+.ox .x{background:#ef6a5f;box-shadow:0 6px 0 #c4483e}
+.ox button:active{transform:translateY(4px);box-shadow:none}
+.ox button:disabled{opacity:.35}
+
+.game{max-width:820px;margin:0 auto}
+#cSvg{touch-action:none;max-height:64vh}
+#tSvg{max-height:60vh}
+#cSvg .piece{cursor:grab}
+.fog{animation:fog 2.6s ease-in infinite}
+@keyframes fog{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:.85}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,26px)) scale(1.3)}}
+.fog{transform-box:fill-box;transform-origin:50% 50%}
+.gas{animation:gas 3.2s linear infinite}
+@keyframes gas{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--dx,0px),-70px)}}
+.flick{animation:flick .25s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(.92,1.06)}}
+.smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(6px,-60px)}}
+
+footer{margin-top:24px;background:#060c22;color:#fff;text-align:center;padding:20px 16px 26px;font-weight:700;font-size:19px;line-height:1.6;word-break:keep-all}
+footer span{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;background:var(--lamp);color:#06283a;font-weight:700;font-size:20px;padding:14px 26px;border-radius:999px;z-index:70;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.finale{position:fixed;inset:0;z-index:58;background:rgba(5,10,30,.7);display:grid;place-items:center;padding:16px;animation:fadein .3s}
+.finale-card{background:var(--panel);border:3px solid var(--lamp);border-radius:30px;padding:28px 26px 22px;text-align:center;max-width:520px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:pop .55s}
+.finale-card h2{margin:10px 0 6px;font-weight:700;font-size:clamp(28px,4.4vw,38px);color:var(--lamp);line-height:1.3;word-break:keep-all}
+.finale-card .path{font-weight:700;font-size:20px;color:var(--sub);margin-bottom:18px;word-break:keep-all}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media (max-width:560px){
+  nav{grid-template-columns:repeat(2,1fr)}
+  .tab{font-size:17px;min-height:64px}
+  .share{font-size:16px;min-height:60px;min-width:60px;padding:0 14px;gap:5px}
+  .share svg{width:18px;height:18px}
+  .logo{width:44px;height:44px}
+  .titles .brand{font-size:13px}
+  .big-btn{font-size:19px;padding:10px 20px;min-height:68px}
+  .ox button{min-height:100px}
+  .opts{grid-template-columns:1fr}
+  .opts button{min-height:64px}
+  .qtop{font-size:18px}
+  .ticks{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 36 36"><path d="M8 16l10-5 10 5v10l-10 5-10-5z" fill="#e8f4fb"/><path d="M8 16l10 5 10-5M18 21v10" fill="none" stroke="#9cc3d8" stroke-width="1.6"/><path d="M6 31q6-3 12 0t12 0" fill="none" stroke="#c9e9f7" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M13 8q2-3 0-6M23 8q2-3 0-6" fill="none" stroke="#8fdcff" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1>드라이아이스의 승화</h1>
+    </div>
+    <button class="share" id="share" aria-label="공유하기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06283a" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>공유하기</span>
+    </button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="tab on" data-t="0" data-h="learn">외울 문장<span class="star">✓</span></button>
+  <button class="tab" data-t="1" data-h="compare">얼음과 드라이아이스<span class="star">✓</span></button>
+  <button class="tab" data-t="2" data-h="candle">촛불 상자<span class="star">✓</span></button>
+  <button class="tab" data-t="3" data-h="quiz">OX 퀴즈<span class="star">✓</span></button>
+</nav>
+
+<main>
+  <!-- 1. 외울 문장 -->
+  <section class="panel on" id="p0">
+    <div class="learn">
+      <div class="guide" style="justify-content:center"><span class="q">외울 문장</span></div>
+      <div class="sentence" style="margin-bottom:14px">승화 : 고체가 액체를 거치지 않고 바로 기체로 변하는 것</div>
+      <div class="guide" style="justify-content:center"><span class="q">해 보기</span><span id="lnum"></span></div>
+      <div class="sentence" id="sent"></div>
+      <div class="opts" id="opts"></div>
+      <div class="msg" id="m0">외울 문장을 소리 내어 읽고, 빈칸을 채워 보세요</div>
+      <div class="row"><button class="big-btn" id="lnext" hidden>다음 빈칸 ▶</button></div>
+    </div>
+  </section>
+
+  <!-- 2. 얼음과 드라이아이스 -->
+  <section class="panel" id="p1">
+    <div class="guide"><span class="q">해 보기</span>시간 막대를 밀어서 두 접시를 견주어 봐요</div>
+    <div class="stage">
+      <h2>얼음 접시 · 드라이아이스 접시 (같은 크기 조각)</h2>
+      <svg id="tSvg" viewBox="0 0 640 320" aria-label="얼음 접시와 드라이아이스 접시"></svg>
+    </div>
+    <div class="slider">
+      <div class="now" id="tNow">처음</div>
+      <input type="range" id="tRange" min="0" max="100" value="0" step="1" aria-label="시간 막대">
+      <div class="ticks"><span>처음</span><span>조금 뒤</span><span>한참 뒤</span><span>아주 오래 뒤</span></div>
+    </div>
+    <div class="row"><button class="big-btn alt" id="tPlay">▶ 시간 흘려 보기</button></div>
+    <div class="msg" id="m1">막대를 오른쪽으로 밀면 시간이 흘러요</div>
+    <div class="ask" id="tAsk" hidden>
+      <div class="qline">아주 오래 뒤, 드라이아이스 접시에는 무엇이 남았나요?</div>
+      <div class="opts" id="tOpts"></div>
+    </div>
+  </section>
+
+  <!-- 3. 촛불 상자 -->
+  <section class="panel" id="p2">
+    <div class="game">
+      <div class="guide"><span class="q">해 보기</span>드라이아이스 조각을 끌어서 상자에 넣어 봐요</div>
+      <div class="stage">
+        <svg id="cSvg" viewBox="0 0 560 400" aria-label="높이가 다른 초 두 개가 든 투명 상자와 드라이아이스 조각"></svg>
+      </div>
+      <div class="row">
+        <button class="big-btn" id="cAdd">한 조각 넣기</button>
+        <button class="big-btn alt" id="cReset">처음부터 ↺</button>
+      </div>
+      <div class="msg" id="m2">조각을 상자 안으로 끌어 놓거나 「한 조각 넣기」를 눌러요</div>
+      <div class="note">색칠한 부분은 보기 쉽게 그린 것이에요. 진짜 이산화탄소는 눈에 보이지 않아요.</div>
+    </div>
+  </section>
+
+  <!-- 4. OX 퀴즈 -->
+  <section class="panel" id="p3">
+    <div class="quiz">
+      <div class="qtop"><span id="qnum">1 / 5</span><span>맞힌 문제 <b id="score">0</b>개</span></div>
+      <div class="qcard" id="qtext"></div>
+      <div class="ox"><button class="o" data-a="O" aria-label="O">O</button><button class="x" data-a="X" aria-label="X">X</button></div>
+      <div class="msg" id="m4">맞으면 O, 틀리면 X를 눌러요!</div>
+      <div class="row"><button class="big-btn" id="next" hidden>다음 문제 ▶</button></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span> · <span>교육문의 010.2976.5774</span></footer>
+
+<div class="finale" id="finale" hidden>
+  <div class="finale-card">
+    <svg width="72" height="72" viewBox="0 0 36 36"><path d="M8 16l10-5 10 5v10l-10 5-10-5z" fill="#e8f4fb"/><path d="M8 16l10 5 10-5M18 21v10" fill="none" stroke="#9cc3d8" stroke-width="1.6"/><path d="M6 31q6-3 12 0t12 0" fill="none" stroke="#c9e9f7" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M13 8q2-3 0-6M23 8q2-3 0-6" fill="none" stroke="#8fdcff" stroke-width="2" stroke-linecap="round"/></svg>
+    <h2>완성!<br>승화를 알아냈어요</h2>
+    <div class="path">승화 : 고체가 액체를 거치지 않고 바로 기체로 변하는 것</div>
+    <button class="big-btn" id="finaleClose">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- 소리 ---------- */
+let ac;
+function audio() { return ac = ac || new (window.AudioContext || window.webkitAudioContext)(); }
+function tone(f, d = .15, type = 'sine', at = 0, v = .18) {
+  try {
+    const a = audio(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => { tone(520, .09, 'triangle'); tone(780, .1, 'triangle', .06); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .09)),
+  boing: () => { tone(330, .12, 'sine', 0, .12); tone(262, .22, 'sine', .1, .12); },
+  plop: () => { tone(300, .08, 'sine', 0, .14); tone(180, .18, 'sine', .05, .1); },
+  puff: () => [700, 500, 350].forEach((f, i) => tone(f, .12, 'sine', i * .06, .07)),
+  chime: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 1.4, 'sine', i * .18, .09))
+};
+addEventListener('pointerdown', () => { try { audio().resume(); } catch (e) {} }, { once: true });
+
+/* ---------- 색종이 · 반짝이 ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], running = false;
+const COLORS = ['#8fdcff', '#e8f4fb', '#ffc83d', '#7fe0a3'];
+function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resize); resize();
+function burst(x, y, n = 80, star = false) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = (star ? 3 : 5) + Math.random() * (star ? 4 : 9);
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (star ? 1 : 6), r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+      s: 6 + Math.random() * 6, c: COLORS[i % COLORS.length], life: star ? 45 : 140, star });
+  }
+  if (!running) { running = true; requestAnimationFrame(loop); }
+}
+function confetti() { burst(innerWidth * .5, innerHeight * .4, 60); }
+function sparkleAt(el) { const r = el.getBoundingClientRect(); if (!r.width) return; burst(r.left + r.width / 2, r.top + r.height / 2, 18, true); }
+function drawStar(s) { cx.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? s / 2.4 : s, a = i * Math.PI / 5; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.fill(); }
+function loop() {
+  const k = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts) {
+    p.vy += p.star ? .12 : .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 30); cx.fillStyle = p.c;
+    if (p.star) drawStar(p.s * k); else cx.fillRect(-p.s * k / 2, -p.s * k / 4, p.s * k, p.s * k / 2);
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* ---------- 공통 ---------- */
+function say(el, text, kind = '') { el.className = 'msg'; void el.offsetWidth; if (kind) el.classList.add(kind); el.innerHTML = text; }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+let finaleShown = false;
+function done(i) {
+  const t = $$('.tab')[i];
+  if (t.classList.contains('done')) return;
+  t.classList.add('done'); sfx.good(); sparkleAt(t); confetti();
+  if (!finaleShown && $$('.tab.done').length === 4) { finaleShown = true; setTimeout(finale, 1500); }
+}
+function finale() { $('#finale').hidden = false; sfx.chime(); confetti(); }
+$('#finaleClose').onclick = () => { $('#finale').hidden = true; sfx.pop(); };
+
+$('#share').onclick = async () => {
+  const url = location.href.split('#')[0];
+  if (navigator.share) { try { await navigator.share({ title: '드라이아이스의 승화', text: '어게인 실험과학 수학학원 · 드라이아이스의 승화', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('주소가 복사됐어요');
+};
+
+function openTab(i, sound = true) {
+  $$('.tab').forEach((x, k) => x.classList.toggle('on', k === i));
+  $$('.panel').forEach((p, k) => p.classList.toggle('on', k === i));
+  if (sound) sfx.pop();
+}
+$$('.tab').forEach((t, i) => t.onclick = () => { openTab(i); history.replaceState(null, '', '#' + t.dataset.h); });
+{ const h = location.hash.slice(1), i = $$('.tab').findIndex(t => t.dataset.h === h); if (i > 0) openTab(i, false); }
+
+/* ---------- 1. 외울 문장 ---------- */
+const LS = [
+  { w: '승화', s: ['', ' : 고체가 액체를 거치지 않고 바로 기체로 변하는 것'], o: ['응결', '승화', '증발'], hint: { '응결': '응결은 수증기가 물방울로 변하는 것이에요', '증발': '증발은 액체가 기체로 변하는 것이에요' } },
+  { w: '액체', s: ['승화 : 고체가 ', '를 거치지 않고 바로 기체로 변하는 것'], o: ['기체', '액체', '고체'] },
+  { w: '기체', s: ['승화 : 고체가 액체를 거치지 않고 바로 ', '로 변하는 것'], o: ['기체', '물', '얼음'] },
+  { w: '드라이아이스', s: ['', ' : 이산화탄소를 얼린 고체'], o: ['얼음', '눈', '드라이아이스'], hint: { '얼음': '얼음은 물을 얼린 고체예요' } },
+  { w: '응결', s: ['', ' : 수증기가 차가워져 작은 물방울로 변하는 것'], o: ['승화', '응결', '증발'] }
+];
+let li = 0;
+function showL() {
+  const L = LS[li];
+  $('#lnum').textContent = `빈칸에 알맞은 말을 골라요 (${li + 1} / ${LS.length})`;
+  $('#sent').innerHTML = `${L.s[0]}<span class="blank">?</span>${L.s[1]}`;
+  $('#opts').innerHTML = L.o.map(o => `<button>${o}</button>`).join('');
+  $('#lnext').hidden = true;
+  $$('#opts button').forEach(b => b.onclick = () => {
+    if (b.textContent !== L.w) { b.classList.add('wrong'); b.disabled = true; sfx.boing(); say($('#m0'), (L.hint && L.hint[b.textContent]) || '아쉬워요. 다시 골라 보세요', 'warn'); return; }
+    b.classList.add('right'); $$('#opts button').forEach(x => x.disabled = true); sfx.good(); sparkleAt(b);
+    $('#sent').innerHTML = `${L.s[0]}<span class="hl">${L.w}</span>${L.s[1]}`;
+    const last = li === LS.length - 1;
+    say($('#m0'), last ? '다섯 빈칸을 모두 채웠어요!<br><b>외울 문장을 소리 내어 세 번 읽어요</b>' : `딩동댕! <b>${L.w}</b>`, 'good');
+    if (last) done(0);
+    $('#lnext').hidden = false; $('#lnext').textContent = last ? '처음부터 다시 ↺' : '다음 빈칸 ▶';
+  });
+}
+$('#lnext').onclick = () => { sfx.pop(); li = (li + 1) % LS.length; say($('#m0'), '빈칸을 채워 보세요'); showL(); };
+showL();
+
+/* ---------- 2. 얼음과 드라이아이스 ---------- */
+// t : 0~100. 얼음은 0~45 동안 녹고, 60 뒤로 천천히 증발해 100에 마름. 드라이아이스는 0~50 동안 바로 기체가 됨.
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let tVal = 0, tPlayT = null, tAsked = false, tLastStage = -1;
+function chip(x, y, label, on, off) {
+  const fill = off ? '#20294d' : on ? '#8fdcff' : '#26346a', col = off ? '#5d6a96' : on ? '#06283a' : '#aeb9d8';
+  return `<g><rect x="${x - 38}" y="${y - 18}" width="76" height="36" rx="18" fill="${fill}"/><text x="${x}" y="${y + 7}" font-size="18" text-anchor="middle" fill="${col}"${off ? ' text-decoration="line-through"' : ''}>${label}</text></g>`;
+}
+function tDraw() {
+  const t = tVal;
+  const ice = clamp(1 - t / 45, 0, 1);
+  const water = t <= 60 ? clamp(t / 45, 0, 1) : clamp(1 - (t - 60) / 40, 0, 1);
+  const dry = clamp(1 - t / 50, 0, 1);
+  const L = 170, R = 470, PY = 190;
+  // 얼음 접시
+  const iceS = 70 * Math.sqrt(ice), iceSvg = ice > 0 ? `<g transform="translate(${L} ${PY - 6})"><path d="M${-iceS / 2} 0v${-iceS * .8}l${iceS * .25} ${-iceS * .22}h${iceS}v${iceS * .8}l${-iceS * .25} ${iceS * .22}z" fill="#d7f0ff" opacity=".88" stroke="#9fd2ee" stroke-width="2"/><path d="M${-iceS / 2} ${-iceS * .8}h${iceS}l${iceS * .25} ${-iceS * .22}M${iceS / 2} ${-iceS * .8}v${iceS * .8}" fill="none" stroke="#9fd2ee" stroke-width="2"/></g>` : '';
+  const puddle = water > 0.02 ? `<ellipse cx="${L}" cy="${PY - 2}" rx="${24 + 74 * water}" ry="${6 + 12 * water}" fill="#4fa8e8" opacity="${.35 + .4 * water}"/>` : '';
+  // 드라이아이스 접시
+  const dS = 70 * Math.sqrt(dry);
+  const drySvg = dry > 0 ? `<g transform="translate(${R} ${PY - 6})"><path d="M${-dS / 2} 0v${-dS * .8}l${dS * .25} ${-dS * .22}h${dS}v${dS * .8}l${-dS * .25} ${dS * .22}z" fill="#f4f7fa" stroke="#c4ccd6" stroke-width="2"/><path d="M${-dS / 2} ${-dS * .8}h${dS}l${dS * .25} ${-dS * .22}M${dS / 2} ${-dS * .8}v${dS * .8}" fill="none" stroke="#c4ccd6" stroke-width="2"/></g>` : '';
+  const fog = dry > 0 ? [[-1, 0], [1, .4], [-1, .9], [1, 1.3], [-1, 1.8], [1, 2.2]].map(([d, dl], i) => `<ellipse class="fog" filter="url(#blur)" style="--dx:${d * (90 + i * 8)}px;--dy:${40 + i * 3}px;animation-delay:${dl}s" cx="${R + d * 30}" cy="${PY - 8}" rx="${30 * (.5 + dry / 2)}" ry="11" fill="#ffffff"/>`).join('') : '';
+  const gas = dry > 0 ? [-40, -15, 10, 35].map((dx, i) => `<circle class="gas" style="--dx:${dx * .5}px;animation-delay:${i * .8}s" cx="${R + dx}" cy="${PY - 30 - dS * .6}" r="4" fill="none" stroke="#8fdcff" stroke-width="2" stroke-dasharray="3 3"/>`).join('') : '';
+  // 상태 표시
+  const iceState = { s: ice > 0, l: water > 0.02 };
+  const dryState = { s: dry > 0, g: dry > 0 };
+  const iceNote = ice > 0 && t > 2 ? '녹아서 물이 고여요' : ice > 0 ? '얼음 조각' : water > 0.6 ? '모두 녹아 물이 됐어요' : water > 0.02 ? '물이 아주 천천히 증발해요' : '오래 지나 물이 다 마름';
+  const dryNote = dry > 0 && t > 2 ? '접시는 마른 채 작아져요' : dry > 0 ? '드라이아이스 조각' : '아무것도 안 남았어요 · 접시는 말라 있음';
+  $('#tSvg').innerHTML = `<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="640" height="320" fill="#0f1a40"/>
+  <line x1="320" y1="16" x2="320" y2="250" stroke="#33467f" stroke-width="3" stroke-dasharray="8 8"/>
+  <text x="${L}" y="38" font-size="24" text-anchor="middle" fill="#f3f6ff">얼음</text>
+  <text x="${R}" y="40" font-size="24" text-anchor="middle" fill="#f3f6ff">드라이아이스</text>
+  <ellipse cx="${L}" cy="${PY}" rx="118" ry="24" fill="#dfe6ef" stroke="#9aa6b8" stroke-width="3"/><ellipse cx="${L}" cy="${PY - 3}" rx="100" ry="17" fill="#eef2f7"/>
+  <ellipse cx="${R}" cy="${PY}" rx="118" ry="24" fill="#dfe6ef" stroke="#9aa6b8" stroke-width="3"/><ellipse cx="${R}" cy="${PY - 3}" rx="100" ry="17" fill="#eef2f7"/>
+  ${puddle}${iceSvg}${drySvg}${fog}${gas}
+  ${dry > 0 ? `<text x="${R + 120}" y="${PY - 100}" font-size="15" text-anchor="end" fill="#8fdcff">이산화탄소 기체</text><text x="${R + 120}" y="${PY - 82}" font-size="13" text-anchor="end" fill="#aeb9d8">(눈에 안 보여요)</text><text x="${R}" y="${PY + 44}" font-size="16" text-anchor="middle" fill="#e8f4fb">흰 안개 = 공기 속 수증기가 응결한 물방울</text>` : ''}
+  ${water > 0.02 && ice === 0 ? `<text x="${L}" y="${PY + 44}" font-size="16" text-anchor="middle" fill="#7cc4f5">물</text>` : ''}
+  <text x="${L}" y="${PY + 68}" font-size="17" text-anchor="middle" fill="#ffc83d">${iceNote}</text>
+  <text x="${R}" y="${PY + 68}" font-size="17" text-anchor="middle" fill="#ffc83d">${dryNote}</text>
+  ${chip(L - 82, 296, '고체', iceState.s)}${chip(L, 296, '액체', iceState.l)}${chip(L + 82, 296, '기체', false)}
+  ${chip(R - 82, 296, '고체', dryState.s)}${chip(R, 296, '액체', false, true)}${chip(R + 82, 296, '기체', dryState.g)}`;
+}
+const STAGES = [[0, '처음'], [15, '조금 뒤'], [45, '한참 뒤'], [80, '아주 오래 뒤']];
+function tSet(v) {
+  tVal = v; $('#tRange').value = v; $('#tRange').style.setProperty('--p', v + '%');
+  const st = STAGES.filter(s => v >= s[0]).length - 1;
+  $('#tNow').textContent = v === 0 ? '처음' : STAGES[st][1];
+  tDraw();
+  if (st !== tLastStage) {
+    tLastStage = st;
+    const M = [
+      '막대를 오른쪽으로 밀면 시간이 흘러요',
+      '얼음은 <b>녹아서 물</b>이 고여요. 드라이아이스는 물 없이 작아지고 <b>흰 안개</b>가 바닥으로 흘러요<small>흰 안개는 공기 속 수증기가 차가워져 응결한 작은 물방울이에요</small>',
+      '드라이아이스는 <b>액체를 거치지 않고 바로 기체</b>가 돼요. 이것이 <b>승화</b>예요<small>얼음 접시에는 물이 고였어요</small>',
+      '아주 오래 지나야 얼음 접시의 물도 마르지만, 드라이아이스 접시는 <b>처음부터 끝까지 마른 채</b>였어요'
+    ];
+    say($('#m1'), M[st], st ? 'good' : '');
+    if (st) sfx.pop();
+  }
+  if (v >= 100 && !tAsked) { tAsked = true; tAsk(); }
+}
+function tAsk() {
+  $('#tAsk').hidden = false;
+  const O = ['물이 고였다', '아무것도 안 남고 말라 있다', '하얀 가루가 쌓였다'];
+  $('#tOpts').innerHTML = O.map(o => `<button>${o}</button>`).join('');
+  $$('#tOpts button').forEach(b => b.onclick = () => {
+    if (b.textContent !== O[1]) { b.classList.add('wrong'); b.disabled = true; sfx.boing(); say($('#m1'), b.textContent === O[0] ? '물이 고인 것은 <b>얼음</b> 접시예요' : '드라이아이스는 모두 <b>기체</b>가 되어 공기 속으로 흩어졌어요', 'warn'); return; }
+    b.classList.add('right'); $$('#tOpts button').forEach(x => x.disabled = true); sparkleAt(b);
+    say($('#m1'), '딩동댕! 드라이아이스는 <b>승화</b>해서 물 한 방울 남기지 않아요<small>고체 → 기체 (액체를 거치지 않아요)</small>', 'good');
+    done(1);
+  });
+}
+$('#tRange').addEventListener('input', e => { stopPlay(); tSet(+e.target.value); });
+function stopPlay() { clearInterval(tPlayT); tPlayT = null; $('#tPlay').textContent = '▶ 시간 흘려 보기'; }
+$('#tPlay').onclick = () => {
+  sfx.pop();
+  if (tPlayT) { stopPlay(); return; }
+  if (tVal >= 100) tSet(0);
+  $('#tPlay').textContent = '■ 멈추기';
+  tPlayT = setInterval(() => { if (tVal >= 100) { stopPlay(); return; } tSet(Math.min(100, tVal + 1)); }, 90);
+};
+tSet(0);
+
+/* ---------- 3. 촛불 상자 ---------- */
+// 상자 바닥 y=350, 한 조각마다 이산화탄소 높이 +42. 아래 초 불꽃 높이 55, 위 초 불꽃 높이 190.
+const BX0 = 170, BX1 = 520, BTOP = 60, BFLOOR = 350, STEP = 42;
+const CANDLES = [{ x: 280, h: 55, name: '아래 초' }, { x: 420, h: 190, name: '위 초' }];
+let cPieces = 0, cLevel = 0, cTarget = 0, cOut = [false, false], cAnim = null, cDrag = null, cDone = false;
+function candleSvg(c, out, i) {
+  const top = BFLOOR - c.h + 16;
+  return `<rect x="${c.x - 14}" y="${top}" width="28" height="${BFLOOR - top}" rx="4" fill="#f5efe0" stroke="#d9cfb3" stroke-width="2"/>
+  <line x1="${c.x}" y1="${top}" x2="${c.x}" y2="${top - 8}" stroke="#333" stroke-width="3"/>
+  ${out ? `<path class="smoke" d="M${c.x} ${top - 10}q-8 -14 0 -26t0 -26" fill="none" stroke="#c9d2e3" stroke-width="4" stroke-linecap="round" opacity=".8"/>`
+        : `<g class="flick"><ellipse cx="${c.x}" cy="${top - 20}" rx="10" ry="18" fill="#ffb347"/><ellipse cx="${c.x}" cy="${top - 16}" rx="5" ry="10" fill="#fff4b0"/></g>`}
+  <text x="${c.x}" y="${BFLOOR + 28}" font-size="17" text-anchor="middle" fill="${out ? '#ff9a8a' : '#f3f6ff'}">${c.name}${out ? ' 꺼짐' : ''}</text>`;
+}
+function cDraw() {
+  const lvY = BFLOOR - cLevel;
+  const wave = cLevel > 2 ? `<path d="M${BX0 + 4} ${lvY} q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t30 0 V${BFLOOR} H${BX0 + 4} z" fill="#7fe0a3" opacity=".28"/>
+    <text x="${BX1 - 12}" y="${Math.min(lvY + 24, BFLOOR - 8)}" font-size="16" text-anchor="end" fill="#bff3d3">이산화탄소</text>` : '';
+  const pile = Array.from({ length: Math.min(cPieces, 6) }, (_, i) => `<rect x="${BX0 + 22 + (i % 3) * 22}" y="${BFLOOR - 16 - Math.floor(i / 3) * 14}" width="20" height="14" rx="3" fill="#f4f7fa" stroke="#c4ccd6" stroke-width="1.5"/>`).join('');
+  const fog = cPieces ? [0, 1, 2].map(i => `<ellipse class="fog" style="--dx:${20 + i * 10}px;animation-delay:${i * .7}s" cx="${BX0 + 50 + i * 12}" cy="${BFLOOR - 20}" rx="26" ry="7" fill="#fff" opacity=".6"/>`).join('') : '';
+  const trayPiece = cDrag ? '' : `<g class="piece" id="piece"><rect x="46" y="200" width="56" height="42" rx="6" fill="#f4f7fa" stroke="#c4ccd6" stroke-width="2"/><path d="M46 206l10-10h56l-10 10M102 206l10-10v42l-10 4" fill="#e3e9ef" stroke="#c4ccd6" stroke-width="2"/></g>`;
+  $('#cSvg').innerHTML = `<rect width="560" height="400" fill="#0f1a40"/>
+  <rect x="${BX0}" y="${BTOP}" width="${BX1 - BX0}" height="${BFLOOR - BTOP}" fill="#1a2a5c" opacity=".55"/>
+  ${wave}
+  ${CANDLES.map((c, i) => candleSvg(c, cOut[i], i)).join('')}
+  ${pile}${fog}
+  <path d="M${BX0} ${BTOP}V${BFLOOR}H${BX1}V${BTOP}" fill="none" stroke="#a9c8e8" stroke-width="5" stroke-linejoin="round"/>
+  <text x="${(BX0 + BX1) / 2}" y="${BTOP - 14}" font-size="16" text-anchor="middle" fill="#aeb9d8">위가 열린 투명 상자</text>
+  <rect x="20" y="180" width="110" height="100" rx="16" fill="#1c2b5e" stroke="#33467f" stroke-width="3"/>
+  <text x="75" y="304" font-size="16" text-anchor="middle" fill="#aeb9d8">드라이아이스</text>
+  <text x="75" y="324" font-size="16" text-anchor="middle" fill="#ffc83d">넣은 조각 ${cPieces}개</text>
+  ${trayPiece}
+  <g id="ghost"></g>`;
+  const p = $('#piece'); if (p) p.addEventListener('pointerdown', cStart);
+}
+function svgPt(e) { const s = $('#cSvg'), pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(s.getScreenCTM().inverse()); }
+function cStart(e) {
+  if (cDone || cAnim) return;
+  e.preventDefault();
+  const p = svgPt(e); cDrag = { x: p.x, y: p.y, moved: false, id: e.pointerId };
+  $('#cSvg').setPointerCapture(e.pointerId);
+  cDraw(); cGhost(p);
+}
+function cGhost(p) { const g = $('#ghost'); if (g) g.innerHTML = `<rect x="${p.x - 28}" y="${p.y - 21}" width="56" height="42" rx="6" fill="#f4f7fa" stroke="#8fdcff" stroke-width="3"/>`; }
+$('#cSvg').addEventListener('pointermove', e => {
+  if (!cDrag || e.pointerId !== cDrag.id) return;
+  const p = svgPt(e); if (Math.hypot(p.x - cDrag.x, p.y - cDrag.y) > 8) cDrag.moved = true; cGhost(p);
+});
+function cEnd(e) {
+  if (!cDrag || e.pointerId !== cDrag.id) return;
+  const p = svgPt(e), inBox = p.x > BX0 && p.x < BX1 && p.y > BTOP - 40 && p.y < BFLOOR, moved = cDrag.moved;
+  cDrag = null;
+  if (inBox || !moved) cAdd(); else { cDraw(); say($('#m2'), '조각을 <b>상자 안</b>에 놓아 주세요'); }
+}
+$('#cSvg').addEventListener('pointerup', cEnd);
+$('#cSvg').addEventListener('pointercancel', e => { if (cDrag && e.pointerId === cDrag.id) { cDrag = null; cDraw(); } });
+function cAdd() {
+  if (cDone || cAnim) { cDraw(); return; }
+  cPieces++; cTarget = Math.min(BFLOOR - BTOP - 10, cPieces * STEP); sfx.plop();
+  say($('#m2'), `조각 <b>${cPieces}개</b>를 넣었어요. 드라이아이스가 승화해 생긴 이산화탄소가 <b>바닥부터</b> 차올라요`);
+  cDraw();
+  cAnim = setInterval(() => {
+    cLevel = Math.min(cTarget, cLevel + 2);
+    CANDLES.forEach((c, i) => {
+      if (!cOut[i] && cLevel >= c.h) {
+        cOut[i] = true; sfx.puff();
+        say($('#m2'), i === 0 ? '<b>아래 초</b>가 먼저 꺼졌어요!<small>이산화탄소가 촛불 둘레의 산소를 밀어냈어요. 조각을 더 넣어 봐요</small>' : '<b>위 초</b>도 꺼졌어요!', 'good');
+      }
+    });
+    cDraw();
+    if (cLevel >= cTarget) {
+      clearInterval(cAnim); cAnim = null;
+      if (cOut[0] && cOut[1] && !cDone) {
+        cDone = true; $('#cAdd').disabled = true;
+        say($('#m2'), '<b>아래 초부터</b> 꺼졌어요!<small>이산화탄소는 공기보다 무거워 상자 바닥부터 차오르기 때문이에요</small>', 'good');
+        done(2);
+      }
+    }
+  }, 30);
+}
+$('#cAdd').onclick = () => cAdd();
+$('#cReset').onclick = () => {
+  sfx.pop(); clearInterval(cAnim); cAnim = null;
+  cPieces = 0; cLevel = 0; cTarget = 0; cOut = [false, false]; cDone = false; $('#cAdd').disabled = false;
+  say($('#m2'), '조각을 상자 안으로 끌어 놓거나 「한 조각 넣기」를 눌러요'); cDraw();
+};
+cDraw();
+
+/* ---------- 4. OX 퀴즈 (교재 14쪽) ---------- */
+const QS = [
+  { q: '드라이아이스는 녹아서 액체가 된 다음에 기체가 된다.', a: 'X', why: '드라이아이스는 액체를 거치지 않고 바로 기체가 돼요. 이것이 승화예요.' },
+  { q: '드라이아이스는 이산화탄소를 얼린 고체이다.', a: 'O', why: '영하 78.5도쯤으로 아주 차가운 이산화탄소 고체예요.' },
+  { q: '드라이아이스 둘레의 흰 안개는 눈에 보이는 이산화탄소 기체이다.', a: 'X', why: '이산화탄소는 눈에 보이지 않아요. 흰 안개는 공기 속 수증기가 응결한 작은 물방울이에요.' },
+  { q: '이산화탄소는 공기보다 무거워 상자 바닥부터 차오른다.', a: 'O', why: '그래서 촛불 상자에서 아래 초가 먼저 꺼져요.' },
+  { q: '콩알만 한 드라이아이스 조각이 기체가 되면 병 속 물을 밀어낼 만큼 부피가 커진다.', a: 'O', why: '고체가 기체가 되면 부피가 수백 배로 커져요.' }
+];
+let qi = 0, score = 0;
+function showQ() {
+  $('#qnum').textContent = `${qi + 1} / ${QS.length}`; $('#qtext').textContent = QS[qi].q;
+  $$('.ox button').forEach(b => b.disabled = false); $('#next').hidden = true;
+  say($('#m4'), '맞으면 O, 틀리면 X를 눌러요!');
+}
+$$('.ox button').forEach(b => b.onclick = () => {
+  const Q = QS[qi], ok = b.dataset.a === Q.a;
+  $$('.ox button').forEach(x => x.disabled = x !== b);
+  if (ok) { score++; $('#score').textContent = score; sfx.good(); sparkleAt(b); say($('#m4'), `딩동댕! 정답은 <b>${Q.a}</b><small>${Q.why}</small>`, 'good'); }
+  else { sfx.boing(); say($('#m4'), `아쉬워요! 정답은 <b>${Q.a}</b><small>${Q.why}</small>`, 'warn'); }
+  $('#next').hidden = false; $('#next').textContent = qi < QS.length - 1 ? '다음 문제 ▶' : '결과 보기 ▶';
+});
+function nextHandler() {
+  sfx.pop();
+  if (qi < QS.length - 1) { qi++; showQ(); return; }
+  if (score === QS.length) { say($('#m4'), `${QS.length}문제를 모두 맞혔어요.<br><b>승화를 정확히 이해했어요</b>`, 'good'); confetti(); done(3); }
+  else say($('#m4'), `${QS.length}문제 중 <b>${score}개</b> 맞혔어요!<br><small>틀린 문제를 다시 보면 모두 맞힐 수 있어요</small>`);
+  $('#qtext').textContent = '수고했어요!'; $$('.ox button').forEach(x => x.disabled = true);
+  $('#next').textContent = '다시 풀기 ↺';
+  $('#next').onclick = () => { qi = 0; score = 0; $('#score').textContent = 0; $('#next').onclick = nextHandler; sfx.pop(); showQ(); };
+}
+$('#next').onclick = nextHandler;
+showQ();
+</script>
+</body>
+</html>
